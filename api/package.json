@@ -10,11 +10,11 @@
     "api",
     "backend"
   ],
-  "author": "rahul4019",
+  "author": "Tarun4019",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cloudinary": "^1.35.0",
+    "cloudinary": "^1.41.3",
     "cookie-parser": "^1.4.6",
     "cookie-session": "^2.0.0",
     "cors": "^2.8.5",
@@ -22,6 +22,7 @@
     "express": "^4.18.2",
     "image-downloader": "^4.3.0",
     "jsonwebtoken": "^9.0.0",
+    "mongodb": "^6.18.0",
     "mongoose": "^6.9.0",
     "multer": "^1.4.5-lts.1",
     "multer-storage-cloudinary": "^4.0.0"

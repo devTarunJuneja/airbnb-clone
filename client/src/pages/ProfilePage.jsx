@@ -31,6 +31,7 @@ const ProfilePage = () => {
     }
   };
 
+  // Redirect to login if no user and not already redirecting
   if (!user && !redirect) {
     return <Navigate to={'/login'} />;
   }
@@ -43,17 +44,22 @@ const ProfilePage = () => {
     <div>
       <AccountNav />
       {subpage === 'profile' && (
-        <div className="m-4 flex flex-col items-center gap-8 rounded-[10px]  p-4 sm:h-1/5 sm:flex-row sm:items-stretch lg:gap-28 lg:pl-32 lg:pr-20">
+        <div className="m-4 flex flex-col items-center gap-8 rounded-[10px] p-4 sm:h-1/5 sm:flex-row sm:items-stretch lg:gap-28 lg:pl-32 lg:pr-20">
           {/* avatar */}
-          <div className="flex h-40 w-40 justify-center rounded-full bg-gray-200 p-4  sm:h-72 sm:w-72 md:h-96 md:w-96">
+          <div className="flex h-40 w-40 justify-center rounded-full bg-gray-200 p-4 sm:h-72 sm:w-72 md:h-96 md:w-96">
             <Avatar>
-              {user.picture ? (
+              {user?.picture ? (
                 <AvatarImage src={user.picture} />
               ) : (
-                <AvatarImage src="https://res.cloudinary.com/rahul4019/image/upload/v1695133265/pngwing.com_zi4cre.png" className="object-cover"/>
+                <AvatarImage
+                  src="https://res.cloudinary.com/rahul4019/image/upload/v1695133265/pngwing.com_zi4cre.png"
+                  className="object-cover"
+                />
               )}
 
-              <AvatarFallback>{user.name.slice([0], [1])}</AvatarFallback>
+              <AvatarFallback>
+                {user?.name ? user.name.slice(0, 1) : '?'}
+              </AvatarFallback>
             </Avatar>
           </div>
 
@@ -64,24 +70,21 @@ const ProfilePage = () => {
                 <Text height="18" width="18" />
                 <div className="text-xl">
                   <span>Name: </span>
-                  <span className="text-gray-600">{user.name}</span>
+                  <span className="text-gray-600">{user?.name || 'Unknown'}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <Mail height="18" width="18" />
                 <div className="text-xl">
                   <span>Email: </span>
-                  <span className="text-gray-600">{user.email}</span>
+                  <span className="text-gray-600">{user?.email || 'Not provided'}</span>
                 </div>
               </div>
-              <p></p>
             </div>
 
             {/* Action buttons */}
             <div className="flex w-full justify-around sm:justify-end sm:gap-5 md:gap-10">
-              {/* <Button varient="secondary">Edit profile</Button> */}
               <EditProfileDialog />
-
               <Button variant="secondary" onClick={handleLogout}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout

@@ -28,6 +28,15 @@ const placeSchema = new mongoose.Schema({
   price: {
     type: Number,
   },
+  // new status field to indicate availability / booking / deletion
+  status: {
+    type: String,
+    enum: ["available", "booked", "deleted"],
+    default: "available",
+  },
+},
+{
+  timestamps: true,
 });
 
 const Place = mongoose.model("Place", placeSchema);

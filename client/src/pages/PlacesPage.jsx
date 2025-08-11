@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
 import axiosInstance from '@/utils/axios';
-
 import AccountNav from '@/components/ui/AccountNav';
 import InfoCard from '@/components/ui/InfoCard';
 import Spinner from '@/components/ui/Spinner';
@@ -16,9 +14,10 @@ const PlacesPage = () => {
       try {
         const { data } = await axiosInstance.get('places/user-places');
         setPlaces(data);
-        setLoading(false);
       } catch (error) {
-        console.log(error);
+        console.error(error);
+      } finally {
+        setLoading(false);
       }
     };
     getPlaces();
@@ -44,18 +43,21 @@ const PlacesPage = () => {
             stroke="currentColor"
             className="h-6 w-6"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 4.5v15m7.5-7.5h-15"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
           </svg>
           Add new place
         </Link>
       </div>
       <div className="mx-4 mt-4">
         {places.length > 0 &&
-          places.map((place) => <InfoCard place={place} key={place._id} />)}
+          places.map((place) => (
+            <InfoCard
+              place={place}
+              key={place._id}
+              // Optionally: display avg rating here if your backend returns it
+              extraInfo={place.avgRating ? `⭐ ${place.avgRating.toFixed(1)}` : ''}
+            />
+          ))}
       </div>
     </div>
   );
