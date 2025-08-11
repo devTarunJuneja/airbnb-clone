@@ -6,10 +6,6 @@ This project is a full-stack web application developed as a clone of Airbnb usin
 
 ## Getting Started
 
-1. **Clone the Repository:**
-
-   ```bash
-   git clone https://github.com/rahul4019/airbnb-clone.git
 
    ```
 
@@ -105,3 +101,4 @@ This project is a full-stack web application developed as a clone of Airbnb usin
 - **JWT:** JSON Web Tokens for secure user authentication.
 - **Cloudinary:** Cloud-based image management for storing and serving images.
 - **Google Cloud:** For gmail based authentication
+"# airbnb-clone" 
